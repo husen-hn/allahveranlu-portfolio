@@ -8,7 +8,7 @@ categoryLabel: کیفری
 date: "۱۴۰۵/۰۹/۰۳"
 isoDate: "2026-11-24"
 readingTime: 6
-image: "https://lh3.googleusercontent.com/aida/ALJJyrA6k6NFddjtsdivq1jRR-f5JOA6YF7taQGslFdOnCajh7Frm3-dJi8ylLBAJkiPLJ12OklQJa6y7bcnMqjsQVYKnbkMJ7Q1560XZeoPfQ9yF0MgK3tjjc8toXxv14BnVCqbCl1DlJchOSRrINFc-WXTrXi6uOQ9w3zvPJ-Gdw_JD5u7lqrDjg8BJugXK8aSk1UMuwSBl9mKgYehHp5tPZQx7urqlvFB3GBdS1daS2SVLKquc1N07XtzTTbopFYH"
+image: "/images/a-criminal.webp"
 featured: false
 ---
 

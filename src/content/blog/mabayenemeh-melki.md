@@ -8,7 +8,7 @@ categoryLabel: حقوقی و ملکی
 date: "۱۴۰۵/۰۹/۱۸"
 isoDate: "2026-12-09"
 readingTime: 5
-image: "https://lh3.googleusercontent.com/aida/ALJJyrC_j9bLo8uh_Hzy-odKyaEaXOdk0HpnfR-RlB3HjyXKVi9lOepVNwEiUMM8__zBhn1xUPnUHJV6cLT1GVoUiEvQXbZY1ZoYr1WuF9mZz8ukLsySHvAUYyabespjNor2tOrpNCGzf47Spl9FZT-pPffzWO-UJDq7ZiInGIE6x43zh3gkW6iVzNH-fI5JbUr-6JQB_pMb7h1aAKNGcGCPsx_q9QoxuhTNIwXbzT8AbJKDT3OzDNM9FHDgz6hanoGG"
+image: "/images/a-property.webp"
 featured: false
 ---
 

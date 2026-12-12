@@ -8,7 +8,7 @@ categoryLabel: خانواده
 date: "۱۴۰۵/۰۹/۱۱"
 isoDate: "2026-12-02"
 readingTime: 4
-image: "https://lh3.googleusercontent.com/aida/ALJJyrCVuEbbQ2_SbecshPdDXjMVwsr33DCGh5XRZj4SlD63eVbUtkicc5aqUkorMLe0epJg5Ska1_Kh2bQTo5l3bW8kUQ_gQpQUuhWGolxx6rITnMIlOhpbf6ZaUXYHQtlHrWjAqeMrKFNN9l3xwPZEE-WGZ3YZqv2BNVht8eK_JY__n7fxJXZkegMMuHo-GMAa63G0d9nbYn5AOTrVfu_U5om52m1qu1BELQCKinDOU3GsB9T3b3cOwFYg5L_qy-Uc15xXaQ"
+image: "/images/a-marriage.webp"
 featured: false
 ---
 

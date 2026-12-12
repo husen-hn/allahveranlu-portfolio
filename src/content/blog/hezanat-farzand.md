@@ -8,7 +8,7 @@ categoryLabel: خانواده
 date: "۱۴۰۵/۰۸/۱۴"
 isoDate: "2026-11-05"
 readingTime: 4
-image: "https://lh3.googleusercontent.com/aida/ALJJyrCRuxnRwsHB2CLrDgH-D0yiF4iHf_qkjTMtogjmonta_CM8phY7kTDFhy83R4tThoFW9Z-4rYw07HPazpUeibzE8BS7L3IvOEdcuOo_g2mh3lLdn6EtYWZo4vq94mkk1daI1wSXs02Ew2Jz1eBfyaaWdK9kuuDvV7yXOuyiHBTtB9kx9TDW281K4GlzrXHODYExXjjGnfjkYb3ufBIfVIAhclu1Oq6PqpHBDH0hSCz0Onfarvdqe8chOv9Nmb7X"
+image: "/images/a-custody.webp"
 featured: false
 ---
 

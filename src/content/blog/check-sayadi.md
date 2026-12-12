@@ -8,7 +8,7 @@ categoryLabel: قراردادها و اسناد تجاری
 date: "۱۴۰۵/۰۸/۲۵"
 isoDate: "2026-11-16"
 readingTime: 5
-image: "https://lh3.googleusercontent.com/aida/ALJJyrDAjMfUmdKVJKSQ7v1ar3LTq8i8KdvRO3QspDWc1a0cMpFo9E7h98srWompGgQ3PjxgrfHy0KXn1vqQN4j3rSLmtfIGjTJgdVhxD4GqzN_Zh0Wh4pzhddc30KtiHKWtSxD5-QTwOfVUGjGosiI5iFo5CnHjv4OPSPWeEVF3qJFGBPkM6yC_rxMgoXuDK6ZHiC5y6qpwkKwigIfOr3cOFVckIESV2uVti0glgFdyoqJf5HL047ZztMoE3i1pmlTfUZM"
+image: "/images/a-cheque.webp"
 featured: false
 ---
 
