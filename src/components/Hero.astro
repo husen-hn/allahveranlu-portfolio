@@ -1,0 +1,105 @@
+---
+const portraitUrl =
+  'https://lh3.googleusercontent.com/aida/ALJJyrC9XXqYz5GoFbHqGwId-3Mb1d5ZPlBEZmDwZ-72qJ_4OQMKN7YhNxGLMfH-sohwnVFmVY35rk-qvCJXE42r0jYXjgzhQKz4lWa4_CemKY6Jp6sWzaj2PY9kc-UTMOMLx4-osjxmfwFKnFtnGFatV448MtaRFv-2ucPZfRa2NJ-AnnkJ8tlaYs40hItfVDhTqPXr1TGjypBY0Nkqje48rQisTOh5ZYye39WzDzEfKfdXJFuyCNxjGHYo';
+
+const socials = [
+  { href: 'https://t.me/Samanelawyer', label: 'تلگرام', icon: 'send' },
+  { href: 'https://eitaa.com/allahveranlu', label: 'ایتا', icon: 'forum' },
+  { href: 'https://rubika.ir/allahveranlu', label: 'روبیکا', icon: 'chat_bubble' },
+  { href: 'https://www.instagram.com/allahveranlu', label: 'اینستاگرام', icon: 'photo_camera' },
+];
+---
+<section class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+
+      <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+        <div class="hero-enter flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">verified</span>
+            <span class="font-label text-label-sm">کانون وکلای دادگستری آذربایجان غربی • پروانه ۲۳۲۵</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-sm">مشاوره ۱۰ دقیقه اول رایگان</span>
+          </span>
+        </div>
+
+        <div class="hero-enter-delay-1 flex flex-col gap-gutter-md">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+            سمانه الله‌ورنلو
+            <span class="block text-headline-md md:text-headline-lg text-light-secondary mt-gutter-xs">
+              وکیل پایه یک دادگستری
+            </span>
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            کارشناسی ارشد حقوق خصوصی و مشاور تخصصی در پرونده‌های حقوقی، کیفری و خانواده. با تکیه بر دانش روز حقوقی، شفافیت در پیگیری و حفظ محرمانگی کامل موکلان، در تمام مراحل دادرسی همراه شما هستیم.
+          </p>
+        </div>
+
+        <div class="hero-enter-delay-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-3.5 rounded-sm border border-light-primary hover:bg-light-primary-container hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span class="font-label text-label-lg">دریافت ۱۰ دقیقه مشاوره رایگان</span>
+            <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">arrow_back</span>
+          </a>
+          <a
+            href="#practice"
+            class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary px-gutter-xl py-3.5 rounded-sm border border-light-outline-variant hover:border-accent hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span class="font-label text-label-lg">حوزه‌های وکالت</span>
+          </a>
+        </div>
+
+        <div class="hero-enter-delay-3 w-full pt-gutter-lg mt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant">پاسخگویی سریع در پیام‌رسان‌ها:</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            {socials.map(function (s) {
+              return (
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:border-accent transition-colors duration-state-change font-label text-label-sm"
+                >
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">{s.icon}</span>
+                  <span>{s.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 hero-enter-delay-2">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="absolute -inset-3 border border-accent rounded-md pointer-events-none translate-x-2 translate-y-2" aria-hidden="true"></div>
+          <figure class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden portrait-card-shadow">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low">
+              <img
+                src={portraitUrl}
+                alt="پرتره سمانه الله‌ورنلو وکیل پایه یک دادگستری"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"
+              />
+            </div>
+            <figcaption class="p-gutter-md bg-light-primary text-light-on-primary flex items-center justify-between gap-gutter-md border-t border-accent">
+              <div class="flex flex-col">
+                <span class="font-headline text-title-md text-light-on-primary">سمانه الله‌ورنلو</span>
+                <span class="font-label text-label-sm text-accent">ارشد حقوق خصوصی • پروانه ۲۳۲۵</span>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-light-primary-container border border-accent text-light-on-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">gavel</span>
+                <span>پایه یک</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

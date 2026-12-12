@@ -1,0 +1,25 @@
+---
+const stats = [
+  { value: '۲۳۲۵', title: 'شماره پروانه وکالت', sub: 'کانون وکلای آذربایجان غربی', numeric: true },
+  { value: 'حقوق خصوصی', title: 'کارشناسی ارشد', sub: 'تخصص قراردادها و دعاوی مدنی', numeric: false },
+  { value: '۱۰ دقیقه', title: 'مشاوره اولیه رایگان', sub: 'تلفنی یا پیام‌رسان‌های رسمی', numeric: true },
+  { value: '۳ حوزه کلیدی', title: 'حقوقی، کیفری و خانواده', sub: 'دفاع متعهدانه تا نتیجه نهایی', numeric: false },
+];
+---
+<section class="bg-light-primary text-light-on-primary border-b border-accent">
+  <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg reveal-on-scroll">
+      {stats.map(function (s) {
+        return (
+          <div class="flex flex-col gap-gutter-xs border-r border-accent pr-gutter-md">
+            <span class:list={['font-headline text-headline-md text-accent', s.numeric ? 'tabular-nums' : '']}>
+              {s.value}
+            </span>
+            <span class="font-label text-label-lg text-light-on-primary">{s.title}</span>
+            <span class="font-label text-label-sm text-light-on-primary-container">{s.sub}</span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

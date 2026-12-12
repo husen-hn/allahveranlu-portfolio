@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
+
+const related = (await getCollection('blog'))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => {
+    const aMatch = a.data.category === post.data.category ? 1 : 0;
+    const bMatch = b.data.category === post.data.category ? 1 : 0;
+    if (aMatch !== bMatch) return bMatch - aMatch;
+    return new Date(b.data.isoDate).getTime() - new Date(a.data.isoDate).getTime();
+  })
+  .slice(0, 2);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  image: post.data.image,
+  datePublished: post.data.isoDate,
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Person', name: 'سمانه الله‌ورنلو' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'سمانه الله‌ورنلو — وکیل پایه یک دادگستری',
+  },
+};
+---
+<BaseLayout title={`${post.data.title} | سمانه الله‌ورنلو`} description={post.data.description} image={post.data.image}>
+  <div class="min-h-dvh flex flex-col">
+    <Header />
+    <main class="flex-1">
+
+      <!-- Article header -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-10 md:py-14">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="max-w-4xl flex flex-col gap-gutter-lg hero-enter">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="/blog/" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                <span>بازگشت به وبلاگ حقوقی</span>
+              </a>
+              <span class="font-label text-label-sm text-light-on-surface-variant">•</span>
+              <span class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-accent font-label text-label-sm">
+                {post.data.categoryLabel}
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                {post.data.date} • {post.data.readingTime} دقیقه مطالعه
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-light-primary text-balance">
+              {post.data.title}
+            </h1>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrC9XXqYz5GoFbHqGwId-3Mb1d5ZPlBEZmDwZ-72qJ_4OQMKN7YhNxGLMfH-sohwnVFmVY35rk-qvCJXE42r0jYXjgzhQKz4lWa4_CemKY6Jp6sWzaj2PY9kc-UTMOMLx4-osjxmfwFKnFtnGFatV448MtaRFv-2ucPZfRa2NJ-AnnkJ8tlaYs40hItfVDhTqPXr1TGjypBY0Nkqje48rQisTOh5ZYye39WzDzEfKfdXJFuyCNxjGHYo"
+                  alt="سمانه الله‌ورنلو"
+                  class="w-12 h-12 rounded-full object-cover object-top border border-accent"
+                />
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-primary">سمانه الله‌ورنلو</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">وکیل پایه یک دادگستری • ارشد حقوق خصوصی</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                id="copy-article-link"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant hover:border-accent text-light-primary transition-colors font-label text-label-sm"
+              >
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">share</span>
+                <span>کپی لینک مقاله</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Body + sidebar -->
+      <section class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <article class="lg:col-span-8 flex flex-col gap-gutter-xl hero-enter-delay-1">
+              <figure class="rounded-md overflow-hidden border border-light-outline-variant luxury-card-shadow bg-light-surface-container-lowest">
+                <img src={post.data.image} alt={post.data.title} class="w-full aspect-video object-cover" loading="eager" />
+              </figure>
+
+              {post.data.summary && (
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant border-r-4 border-r-accent rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-secondary">خلاصه کلیدی این مقاله</span>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{post.data.summary}</p>
+                </div>
+              )}
+
+              <div class="article-prose bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl md:p-12 luxury-card-shadow flex flex-col gap-gutter-lg">
+                <Content />
+              </div>
+            </article>
+
+            <aside class="lg:col-span-4 flex flex-col gap-gutter-lg lg:sticky lg:top-28">
+              {tocHeadings.length > 0 && (
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg luxury-card-shadow flex flex-col gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">toc</span>
+                    <h2 class="font-headline text-title-lg text-light-primary">فهرست مطالب مقاله</h2>
+                  </div>
+                  <nav aria-label="فهرست مطالب" class="flex flex-col gap-gutter-sm">
+                    {tocHeadings.map((h) => (
+                      <a
+                        href={`#${h.slug}`}
+                        class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors py-1 border-r-2 border-transparent hover:border-accent pr-gutter-sm"
+                      >
+                        {h.text}
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+              )}
+
+              <div class="bg-light-primary text-light-on-primary border border-accent rounded-md p-gutter-lg portrait-card-shadow flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">schedule</span>
+                  <span class="font-label text-label-sm text-accent">مشاوره ۱۰ دقیقه اول رایگان</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-primary text-balance">
+                  درگیر معامله یا پرونده ملکی هستید؟
+                </h3>
+                <p class="font-body text-body-md text-light-on-primary-container text-pretty">
+                  سوال خود را مستقیم با سمانه الله‌ورنلو مطرح کنید و راهنمایی حقوقی دقیق دریافت نمایید.
+                </p>
+                <a href="tel:+989145517019" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-sm bg-accent text-light-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                  <span class="tabular-nums">تماس: ۰۹۱۴۵۵۱۷۰۱۹</span>
+                </a>
+                <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs">
+                  <a href="https://t.me/Samanelawyer" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center py-2 rounded-sm bg-light-primary-container border border-accent text-light-on-primary font-label text-label-sm hover:bg-light-primary transition-colors">تلگرام</a>
+                  <a href="https://eitaa.com/allahveranlu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center py-2 rounded-sm bg-light-primary-container border border-accent text-light-on-primary font-label text-label-sm hover:bg-light-primary transition-colors">ایتا</a>
+                  <a href="https://rubika.ir/allahveranlu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center py-2 rounded-sm bg-light-primary-container border border-accent text-light-on-primary font-label text-label-sm hover:bg-light-primary transition-colors">روبیکا</a>
+                </div>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Related -->
+      <section class="py-12 md:py-16 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex items-center justify-between mb-gutter-xl">
+            <h2 class="font-headline text-headline-md text-light-primary">مقالات مرتبط</h2>
+            <a href="/blog/" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors">
+              <span>مشاهده همه مقالات</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            {related.map((r) => (
+              <a
+                href={`/blog/${r.id}/`}
+                class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col sm:flex-row items-stretch hover:border-accent transition-colors luxury-card-shadow"
+              >
+                <div class="sm:w-48 shrink-0 overflow-hidden bg-light-surface-container-low">
+                  <img
+                    src={r.data.image}
+                    alt={r.data.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"
+                  />
+                </div>
+                <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-secondary">
+                    {r.data.category} • {r.data.readingTime} دقیقه مطالعه
+                  </span>
+                  <h3 class="font-headline text-title-md text-light-primary group-hover:text-light-secondary transition-colors text-balance">
+                    {r.data.title}
+                  </h3>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">{r.data.date}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <Footer />
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="copy-toast" hidden class="fixed bottom-6 left-6 z-50 bg-light-primary text-light-on-primary border border-accent px-gutter-lg py-3 rounded-sm portrait-card-shadow flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span class="font-label text-label-lg">لینک مقاله در حافظه کپی شد</span>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+
+  <script>
+    var copyBtn = document.getElementById('copy-article-link');
+    var toast = document.getElementById('copy-toast');
+    var timer;
+
+    if (copyBtn && toast) {
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+        }
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.hidden = true; }, 2500);
+      });
+    }
+  </script>
+</BaseLayout>

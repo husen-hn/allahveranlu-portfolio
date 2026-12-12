@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/blog/BlogCard.astro';
+import { getCollection } from 'astro:content';
+import CtaBanner from '../../components/CtaBanner.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.isoDate).getTime() - new Date(a.data.isoDate).getTime()
+);
+
+const featured = posts.find((p) => p.data.featured) ?? posts[0] ?? null;
+const rest = featured ? posts.filter((p) => p.id !== featured.id) : [];
+
+const filters = [
+  { key: 'all', label: 'همه مقالات' },
+  { key: 'حقوقی', label: 'حقوقی و ملکی' },
+  { key: 'خانواده', label: 'خانواده' },
+  { key: 'کیفری', label: 'کیفری' },
+  { key: 'قراردادها', label: 'قراردادها و اسناد تجاری' },
+];
+---
+<BaseLayout
+  title="وبلاگ و مقالات حقوقی | سمانه الله‌ورنلو — وکیل پایه یک دادگستری"
+  description="تحلیل‌های کاربردی قوانین، آرای وحدت رویه و راهکارهای پیشگیری از اختلافات در دعاوی حقوقی، کیفری و خانواده به قلم سمانه الله‌ورنلو."
+>
+  <div class="min-h-dvh flex flex-col">
+    <Header />
+    <main id="blog-top" class="flex-1">
+
+      <!-- Masthead -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="hero-enter flex flex-col gap-gutter-md max-w-3xl">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                <span>بازگشت به صفحه اصلی</span>
+              </a>
+              <span class="font-label text-label-sm text-light-on-surface-variant">•</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">یادداشت‌ها و تحلیل‌های حقوقی</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+              وبلاگ و مقالات حقوقی
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              تحلیل‌های کاربردی قوانین، آرای وحدت رویه و راهکارهای پیشگیری از اختلافات در دعاوی حقوقی، کیفری و خانواده به قلم سمانه الله‌ورنلو.
+            </p>
+          </div>
+
+          <div class="hero-enter-delay-1 mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="فیلتر دسته‌بندی مقالات">
+              {filters.map((f, i) => (
+                <button
+                  type="button"
+                  data-blog-filter={f.key}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'blog-filter-btn inline-flex items-center px-gutter-md py-2 rounded-full border transition-colors duration-state-change font-label text-label-lg',
+                    i === 0
+                      ? 'bg-light-primary text-light-on-primary border-light-primary'
+                      : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-accent',
+                  ]}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+
+            <div class="relative w-full lg:w-80">
+              <label for="blog-search" class="sr-only">جستجو در مقالات</label>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input
+                id="blog-search"
+                type="search"
+                placeholder="جستجو در عنوان یا موضوع..."
+                class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface pr-10 pl-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured -->
+      {featured && (
+         <section id="featured-section" class="py-12 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <a
+            href={`/blog/${featured.id}/`}
+            data-category={featured.data.category}
+            data-search-text={`${featured.data.title} ${featured.data.excerpt}`}
+            class="blog-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden luxury-card-shadow grid grid-cols-1 lg:grid-cols-12 items-stretch hover:border-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <div class="lg:col-span-6 overflow-hidden bg-light-surface-container-low">
+              <img
+                src={featured.data.image}
+                alt={featured.data.title}
+                loading="eager"
+                class="w-full h-full min-h-64 object-cover group-hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"
+              />
+            </div>
+            <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-accent font-label text-label-sm">مقاله ویژه</span>
+                  <span class="font-label text-label-sm text-light-secondary">
+                    {featured.data.category} • {featured.data.readingTime} دقیقه مطالعه
+                  </span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{featured.data.date}</span>
+                </div>
+                <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary group-hover:text-light-secondary transition-colors duration-state-change text-balance">
+                  {featured.data.title}
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{featured.data.excerpt}</p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">نویسنده: سمانه الله‌ورنلو</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary group-hover:text-light-secondary transition-colors">
+                  <span>مطالعه کامل مقاله</span>
+                  <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">arrow_back</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+      )}
+
+      <!-- Grid -->
+      <section class="py-12 md:py-16 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex items-center justify-between mb-gutter-xl">
+            <h2 class="font-headline text-headline-md text-light-primary">تازه‌ترین مقالات حقوقی</h2>
+            <span id="articles-count" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+              نمایش {rest.length} مقاله
+            </span>
+          </div>
+
+          <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            {rest.map((post) => <BlogCard post={post} />)}
+          </div>
+
+          <div id="blog-empty" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">article</span>
+            <h3 class="font-headline text-title-lg text-light-primary">مقاله‌ای با این مشخصات یافت نشد</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">می‌توانید فیلتر را روی «همه مقالات» قرار دهید یا سوال خود را مستقیماً بپرسید.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA strip -->
+      <CtaBanner
+        background="bg-light-surface-container-low"
+        eyebrow="پاسخگویی مستقیم وکیل"
+        title="پاسخ به سوالات حقوقی شما با ۱۰ دقیقه مشاوره اولیه رایگان"
+        body="تماس با ۰۹۱۴۵۵۱۷۰۱۹ یا ارسال پیام در تلگرام (@Samanelawyer)، ایتا و روبیکا (@allahveranlu)."
+        secondary={{
+            href: 'https://t.me/Samanelawyer',
+            label: 'پیام در تلگرام',
+            icon: 'send',
+            external: true,
+        }}
+        />
+
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+
+<script>
+  var filterBtns = document.querySelectorAll('[data-blog-filter]');
+  var cards = document.querySelectorAll('.blog-card');
+  var featuredSection = document.getElementById('featured-section');
+  var searchInput = document.getElementById('blog-search');
+  var emptyState = document.getElementById('blog-empty');
+  var countLabel = document.getElementById('articles-count');
+  var activeFilter = 'all';
+
+  function applyFilters() {
+    var query = (searchInput.value || '').trim().toLowerCase();
+    var visibleCount = 0;
+    var featuredVisible = false;
+
+    cards.forEach(function (card) {
+      var cat = card.getAttribute('data-category');
+      var searchText = (card.getAttribute('data-search-text') || '').toLowerCase();
+      var matchesCat = activeFilter === 'all' || cat === activeFilter;
+      var matchesQuery = !query || searchText.indexOf(query) !== -1;
+      var isVisible = matchesCat && matchesQuery;
+
+      if (card.closest('#featured-section')) {
+        if (isVisible) featuredVisible = true;
+        else if (card.tagName === 'A') card.parentElement.hidden = true;
+      } else {
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount++;
+      }
+    });
+
+    // Featured section visibility
+    if (featuredSection) {
+      var featuredCard = featuredSection.querySelector('.blog-card');
+      var matchesFeatured =
+        featuredCard &&
+        (activeFilter === 'all' || featuredCard.getAttribute('data-category') === activeFilter) &&
+        (!query || (featuredCard.getAttribute('data-search-text') || '').toLowerCase().indexOf(query) !== -1);
+      featuredSection.hidden = !matchesFeatured;
+    }
+
+    emptyState.hidden = visibleCount > 0 || featuredVisible;
+    countLabel.textContent = 'نمایش ' + visibleCount + ' مقاله';
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-blog-filter');
+      filterBtns.forEach(function (b) {
+        var active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.classList.toggle('bg-light-primary', active);
+        b.classList.toggle('text-light-on-primary', active);
+        b.classList.toggle('border-light-primary', active);
+        b.classList.toggle('bg-light-surface-container-lowest', !active);
+        b.classList.toggle('text-light-on-surface', !active);
+        b.classList.toggle('border-light-outline-variant', !active);
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener('input', applyFilters);
+</script>

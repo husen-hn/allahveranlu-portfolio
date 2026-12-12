@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface PracticeShowcase {
+  id: string;
+  imageSide: 'left' | 'right';
+  image: string;
+  imageAlt: string;
+  badge: string;
+  badgeVariant: 'gold' | 'neutral';
+  icon: string;
+  title: string;
+  intro: string;
+  items: string[];
+  ctaLabel: string;
+}
+
+interface WorkflowStep {
+  index: string;
+  title: string;
+  body: string;
+}
+
+const IMG_CIVIL =
+  'https://lh3.googleusercontent.com/aida/ALJJyrC_j9bLo8uh_Hzy-odKyaEaXOdk0HpnfR-RlB3HjyXKVi9lOepVNwEiUMM8__zBhn1xUPnUHJV6cLT1GVoUiEvQXbZY1ZoYr1WuF9mZz8ukLsySHvAUYyabespjNor2tOrpNCGzf47Spl9FZT-pPffzWO-UJDq7ZiInGIE6x43zh3gkW6iVzNH-fI5JbUr-6JQB_pMb7h1aAKNGcGCPsx_q9QoxuhTNIwXbzT8AbJKDT3OzDNM9FHDgz6hanoGG';
+
+const IMG_CRIMINAL =
+  'https://lh3.googleusercontent.com/aida/ALJJyrA6k6NFddjtsdivq1jRR-f5JOA6YF7taQGslFdOnCajh7Frm3-dJi8ylLBAJkiPLJ12OklQJa6y7bcnMqjsQVYKnbkMJ7Q1560XZeoPfQ9yF0MgK3tjjc8toXxv14BnVCqbCl1DlJchOSRrINFc-WXTrXi6uOQ9w3zvPJ-Gdw_JD5u7lqrDjg8BJugXK8aSk1UMuwSBl9mKgYehHp5tPZQx7urqlvFB3GBdS1daS2SVLKquc1N07XtzTTbopFYH';
+
+const IMG_FAMILY =
+  'https://lh3.googleusercontent.com/aida/ALJJyrCVuEbbQ2_SbecshPdDXjMVwsr33DCGh5XRZj4SlD63eVbUtkicc5aqUkorMLe0epJg5Ska1_Kh2bQTo5l3bW8kUQ_gQpQUuhWGolxx6rITnMIlOhpbf6ZaUXYHQtlHrWjAqeMrKFNN9l3xwPZEE-WGZ3YZqv2BNVht8eK_JY__n7fxJXZkegMMuHo-GMAa63G0d9nbYn5AOTrVfu_U5om52m1qu1BELQCKinDOU3GsB9T3b3cOwFYg5L_qy-Uc15xXaQ';
+
+const showcases: PracticeShowcase[] = [
+  {
+    id: 'civil',
+    imageSide: 'left',
+    image: IMG_CIVIL,
+    imageAlt: 'دعاوی حقوقی و ملکی',
+    badge: 'تخصص ویژه ارشد حقوق خصوصی',
+    badgeVariant: 'gold',
+    icon: 'account_balance',
+    title: 'دعاوی حقوقی، ملکی و قراردادها',
+    intro:
+      'دفاع از حقوق مالی و ملکی شما در محاکم حقوقی، تنظیم قراردادهای مطمئن تجاری و ملکی و جلوگیری از خسارت‌های ناشی از تعهدات مبهم.',
+    items: [
+      'الزام به تنظیم سند رسمی و تحویل ملک',
+      'دعاوی خلع ید، تصرف عدوانی و تخلیه',
+      'تنظیم قراردادهای مشارکت در ساخت و بیع',
+      'مطالبه وجه چک صیادی، سفته و خسارت',
+    ],
+    ctaLabel: 'درخواست مشاوره حقوقی',
+  },
+  {
+    id: 'criminal',
+    imageSide: 'right',
+    image: IMG_CRIMINAL,
+    imageAlt: 'دعاوی کیفری',
+    badge: 'دفاع در دادسرا و دادگاه کیفری',
+    badgeVariant: 'neutral',
+    icon: 'gavel',
+    title: 'دعاوی کیفری و جرایم',
+    intro:
+      'دفاع فنی و دقیق از حقوق شاکی یا متهم از نخستین جلسه تحقیقات مقدماتی در دادسرا تا مراحل دادگاه کیفری، تجدیدنظر و دیوان عالی کشور.',
+    items: [
+      'کلاهبرداری، خیانت در امانت و انتقال مال غیر',
+      'جرایم جعل اسناد و استفاده از سند مجعول',
+      'جرایم رایانه‌ای، تهدید، توهین و افترا',
+      'اعتراض به قرارهای تامین و وثیقه',
+    ],
+    ctaLabel: 'درخواست مشاوره کیفری',
+  },
+  {
+    id: 'family',
+    imageSide: 'left',
+    image: IMG_FAMILY,
+    imageAlt: 'دعاوی خانواده',
+    badge: 'حفظ حریم خصوصی و آرامش موکل',
+    badgeVariant: 'neutral',
+    icon: 'family_restroom',
+    title: 'دعاوی خانواده',
+    intro:
+      'مدیریت صبورانه، محرمانه و قانونی پرونده‌های خانوادگی با هدف استیفای کامل حقوق مالی، حضانت فرزندان و تنظیم توافق‌نامه‌های پایدار.',
+    items: [
+      'مطالبه مهریه، نفقه و اجرت‌المثل',
+      'طلاق توافقی و طلاق از طرف زوج یا زوجه',
+      'حضانت، ملاقات فرزند و امور سرپرستی',
+      'تنظیم شروط ضمن عقد و وکالت‌نامه رسمی',
+    ],
+    ctaLabel: 'درخواست مشاوره خانواده',
+  },
+];
+
+const workflow: WorkflowStep[] = [
+  {
+    index: '۰۱',
+    title: '۱۰ دقیقه مشاوره رایگان',
+    body: 'طرح اولیه موضوع از طریق تماس تلفنی یا پیام در تلگرام، ایتا و روبیکا.',
+  },
+  {
+    index: '۰۲',
+    title: 'بررسی اسناد و مدارک',
+    body: 'ارزیابی دقیق مستندات، ریسک‌ها و انتخاب بهترین استراتژی حقوقی.',
+  },
+  {
+    index: '۰۳',
+    title: 'تنظیم لایحه و دادخواست',
+    body: 'تدوین مستدل دادخواست، شکواییه یا لایحه دفاعیه بر پایه قوانین روز.',
+  },
+  {
+    index: '۰۴',
+    title: 'پیگیری تا اجرای حکم',
+    body: 'حضور مستمر در جلسات دادرسی و گزارش شفاف روند پرونده تا مرحله اجرا.',
+  },
+];
+---
+<BaseLayout
+  title="حوزه‌های تخصصی | سمانه الله‌ورنلو — وکیل پایه یک دادگستری"
+  description="مشاوره و وکالت تخصصی در دعاوی حقوقی و ملکی، کیفری و خانواده. دفاع در دادسرا و دادگاه، تنظیم قرارداد و لوایح با ۱۰ دقیقه مشاوره اولیه رایگان."
+>
+  <div class="min-h-dvh flex flex-col">
+    <Header />
+
+    <main id="practice-top" class="flex-1">
+
+      <!-- Masthead -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="hero-enter flex flex-col gap-gutter-md max-w-3xl">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a
+                href="/"
+                class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                  arrow_forward
+                </span>
+                <span>بازگشت به صفحه اصلی</span>
+              </a>
+              <span class="font-label text-label-sm text-light-on-surface-variant">•</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">
+                ارشد حقوق خصوصی • پروانه ۲۳۲۵
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+              حوزه‌های تخصصی وکالت
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              پذیرش وکالت و ارائه مشاوره تخصصی در سه شاخه اصلی دعاوی حقوقی، کیفری و خانواده، همراه با تنظیم دقیق قراردادها و لوایح دفاعی.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three showcase cards (alternating image side) -->
+      <section class="py-12 md:py-20 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-12">
+
+          {showcases.map((s) => (
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden luxury-card-shadow grid grid-cols-1 lg:grid-cols-12 items-stretch reveal-on-scroll">
+
+              <!-- Image -->
+              <div
+                class:list={[
+                  'lg:col-span-5 overflow-hidden bg-light-surface-container-low',
+                  s.imageSide === 'right' && 'lg:order-2',
+                ]}
+              >
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  loading="lazy"
+                  class="w-full h-full min-h-64 object-cover hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"
+                />
+              </div>
+
+              <!-- Content -->
+              <div
+                class:list={[
+                  'lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg',
+                  s.imageSide === 'right' && 'lg:order-1',
+                ]}
+              >
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <span
+                      class:list={[
+                        'px-gutter-md py-1 rounded-full border font-label text-label-sm',
+                        s.badgeVariant === 'gold'
+                          ? 'bg-light-secondary-container text-light-on-secondary-container border-accent'
+                          : 'bg-light-surface-container-low text-light-primary border-light-outline-variant',
+                      ]}
+                    >
+                      {s.badge}
+                    </span>
+                    <span
+                      class="material-symbols-outlined text-headline-md text-accent"
+                      aria-hidden="true"
+                    >
+                      {s.icon}
+                    </span>
+                  </div>
+
+                  <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">
+                    {s.title}
+                  </h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    {s.intro}
+                  </p>
+
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                    {s.items.map((item) => (
+                      <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                        <span
+                          class="material-symbols-outlined text-title-md text-light-secondary"
+                          aria-hidden="true"
+                        >
+                          check_circle
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">
+                    مشاوره ۱۰ دقیقه اول رایگان
+                  </span>
+                  <a
+                    href="/#contact"
+                    class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors"
+                  >
+                    <span>{s.ctaLabel}</span>
+                    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">
+                      arrow_back
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+      </section>
+
+      <!-- Workflow band -->
+      <section class="py-12 md:py-16 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col gap-gutter-xs mb-10 reveal-on-scroll">
+            <span class="font-label text-label-lg text-light-secondary">روند همکاری با وکیل</span>
+            <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">
+              از نخستین تماس تا حصول نتیجه قانونی
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch reveal-on-scroll">
+            {workflow.map((step) => (
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-headline text-headline-md text-light-secondary tabular-nums">
+                  {step.index}
+                </span>
+                <h3 class="font-headline text-title-md text-light-primary">{step.title}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  {step.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

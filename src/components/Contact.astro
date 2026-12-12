@@ -1,0 +1,156 @@
+---
+const messengers = [
+  {
+    icon: 'send',
+    label: 'تلگرام (Telegram)',
+    handle: '@Samanelawyer',
+    description: 'پاسخگویی سریع به سوالات حقوقی و ارسال مدارک اولیه',
+    href: 'https://t.me/Samanelawyer',
+    cta: 'ارسال پیام در تلگرام',
+    variant: 'primary',
+  },
+  {
+    icon: 'forum',
+    label: 'ایتا (Eitaa)',
+    handle: '@allahveranlu',
+    description: 'ارتباط مستقیم و هماهنگی مشاوره تلفنی یا حضوری',
+    href: 'https://eitaa.com/allahveranlu',
+    cta: 'ارسال پیام در ایتا',
+    variant: 'primary',
+  },
+  {
+    icon: 'chat_bubble',
+    label: 'روبیکا (Rubika)',
+    handle: '@allahveranlu',
+    description: 'طرح سوالات حقوقی و دریافت راهنمایی اولیه رایگان',
+    href: 'https://rubika.ir/allahveranlu',
+    cta: 'ارسال پیام در روبیکا',
+    variant: 'primary',
+  },
+  {
+    icon: 'photo_camera',
+    label: 'اینستاگرام (Instagram)',
+    handle: '@allahveranlu',
+    description: 'نکات روز حقوقی، تحلیل پرونده‌ها و ارتباط در دایرکت',
+    href: 'https://www.instagram.com/allahveranlu',
+    cta: 'مشاهده صفحه اینستاگرام',
+    variant: 'secondary',
+  },
+];
+---
+<section id="contact" class="py-16 md:py-24 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl reveal-on-scroll">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-accent font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <span>مشاوره ۱۰ دقیقه اول رایگان</span>
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+          پاسخ به سوالات شما با تماس یا پیام در شبکه‌های اجتماعی
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          برای طرح پرسش حقوقی یا هماهنگی زمان مشاوره، می‌توانید مستقیم تماس بگیرید یا از طریق پیام‌رسان‌های رسمی زیر پیام ارسال کنید.
+        </p>
+      </div>
+
+      <div class="bg-light-primary text-light-on-primary border border-accent rounded-md px-gutter-xl py-gutter-lg portrait-card-shadow flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg shrink-0">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-sm bg-light-primary-container border border-accent flex items-center justify-center text-accent shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">call</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-accent">تماس تلفنی مستقیم</span>
+            <a href="tel:+989145517019" class="font-headline text-headline-md text-light-on-primary tabular-nums hover:text-accent transition-colors">
+              ۰۹۱۴۵۵۱۷۰۱۹
+            </a>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="tel:+989145517019" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-sm bg-accent text-light-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+            <span>برقراری تماس</span>
+          </a>
+          <button type="button" data-copy="09145517019" aria-label="کپی شماره تماس" class="copy-btn inline-flex items-center justify-center w-10 h-10 rounded-sm bg-light-primary-container border border-accent text-accent hover:bg-light-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+      {messengers.map(function (m) {
+        return (
+          <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-accent hover:-translate-y-1 transition-transform duration-surface-enter ease-surface-enter rounded-md p-gutter-lg luxury-card-shadow flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
+                  <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">{m.icon}</span>
+                </span>
+                <button type="button" data-copy={m.handle} class="copy-btn inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                  <span>کپی آیدی</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">{m.label}</span>
+                <span dir="ltr" class="font-headline text-title-lg text-light-primary text-right">{m.handle}</span>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{m.description}</p>
+              </div>
+            </div>
+            <a
+              href={m.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-sm transition-colors font-label text-label-lg',
+                m.variant === 'primary'
+                  ? 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+                  : 'bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:border-accent',
+              ]}
+            >
+              <span>{m.cta}</span>
+              <span
+                class:list={[
+                  'material-symbols-outlined text-title-md',
+                  m.variant === 'primary' ? 'text-accent' : 'text-light-secondary',
+                ]}
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
+            </a>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<div id="copy-toast" hidden class="fixed bottom-6 left-6 z-50 bg-light-primary text-light-on-primary border border-accent px-gutter-lg py-3 rounded-sm portrait-card-shadow flex items-center gap-gutter-sm">
+  <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+  <span id="copy-toast-text" class="font-label text-label-lg">در حافظه کپی شد</span>
+</div>
+
+<script>
+  var toast = document.getElementById('copy-toast');
+  var toastText = document.getElementById('copy-toast-text');
+  var toastTimer;
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).catch(function () {});
+      }
+      if (toast && toastText) {
+        toastText.textContent = value + ' در حافظه کپی شد';
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2600);
+      }
+    });
+  });
+</script>

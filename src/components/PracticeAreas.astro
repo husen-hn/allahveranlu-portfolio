@@ -1,0 +1,215 @@
+---
+const areas = [
+  {
+    id: 'civil',
+    icon: 'account_balance',
+    title: 'دعاوی حقوقی و ملکی',
+    subtitle: 'قراردادها، املاک، مطالبات و اسناد تجاری',
+    panelIcon: 'description',
+    kicker: 'تخصص ویژه ارشد حقوق خصوصی',
+    heading: 'دعاوی حقوقی، ملکی و قراردادها',
+    intro: 'تنظیم دقیق قراردادهای ملکی و تجاری از بروز بخش بزرگی از اختلافات جلوگیری می‌کند. در صورت طرح دعوا، پیگیری حقوقی شما با استناد به آرای وحدت رویه و ادله مستند انجام می‌شود.',
+    items: [
+      'الزام به تنظیم سند رسمی و تحویل ملک',
+      'دعاوی خلع ید، تصرف عدوانی و تخلیه',
+      'تنظیم قراردادهای مشارکت در ساخت و بیع',
+      'مطالبه وجه چک، سفته و خسارت تاخیر تادیه',
+    ],
+  },
+  {
+    id: 'criminal',
+    icon: 'gavel',
+    title: 'دعاوی کیفری',
+    subtitle: 'دفاع در دادسرا، دادگاه کیفری و جرایم اقتصادی',
+    panelIcon: 'policy',
+    kicker: 'دفاع از حقوق متهم و شاکی',
+    heading: 'دعاوی کیفری و جرایم',
+    intro: 'در پرونده‌های کیفری، زمان و نحوه دفاع از همان مرحله تحقیقات مقدماتی در دادسرا سرنوشت‌ساز است. تنظیم شکواییه مستدل و دفاع فنی در دادگاه کیفری با حساسیت کامل انجام می‌گیرد.',
+    items: [
+      'کلاهبرداری، خیانت در امانت و انتقال مال غیر',
+      'جرایم جعل اسناد و استفاده از سند مجعول',
+      'جرایم رایانه‌ای، تهدید و توهین',
+      'دفاع در مراحل دادسرا، تجدیدنظر و دیوان',
+    ],
+  },
+  {
+    id: 'family',
+    icon: 'family_restroom',
+    title: 'دعاوی خانواده',
+    subtitle: 'مهریه، طلاق توافقی، حضانت و نفقه',
+    panelIcon: 'diversity_3',
+    kicker: 'حمایت حقوقی با حفظ آرامش و حریم خصوصی',
+    heading: 'دعاوی خانواده',
+    intro: 'پرونده‌های خانواده نیازمند ترکیبی از تسلط قانونی و مدیریت محترمانه و صبورانه اختلافات است تا حقوق مالی و حضانت فرزندان به بهترین شکل حفظ شود.',
+    items: [
+      'مطالبه مهریه، نفقه و اجرت‌المثل ایام زوجیت',
+      'طلاق توافقی و طلاق از طرف زوج یا زوجه',
+      'حضانت، ملاقات فرزند و امور سرپرستی',
+      'تنظیم توافق‌نامه‌های مالی و شروط ضمن عقد',
+    ],
+  },
+];
+---
+<section id="practice" class="py-16 md:py-24 bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-12 reveal-on-scroll">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <span class="font-label text-label-lg text-light-secondary">حوزه‌های تخصصی وکالت</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+          تخصص در سه شاخه اصلی حقوقی، کیفری و خانواده
+        </h2>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">
+        برای مشاهده جزئیات خدمات و نوع دعاوی قابل پیگیری در هر بخش، حوزه مورد نظر خود را انتخاب کنید.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch reveal-on-scroll">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md" role="tablist" aria-label="انتخاب حوزه تخصصی">
+        {areas.map(function (area, i) {
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-practice-tab={area.id}
+              class:list={[
+                'practice-tab text-right rounded p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent border',
+                i === 0
+                  ? 'bg-light-primary text-light-on-primary border-light-primary'
+                  : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-accent',
+              ]}
+            >
+              <div class="flex items-center gap-gutter-md">
+                <span
+                  class:list={[
+                    'w-12 h-12 rounded-sm flex items-center justify-center shrink-0 border',
+                    i === 0
+                      ? 'bg-light-primary-container border-accent text-accent'
+                      : 'bg-light-surface-container-low border-light-outline-variant text-light-primary',
+                  ]}
+                >
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">{area.icon}</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-title-lg">{area.title}</span>
+                  <span
+                    class:list={[
+                      'font-label text-label-sm',
+                      i === 0 ? 'opacity-90' : 'text-light-on-surface-variant',
+                    ]}
+                  >
+                    {area.subtitle}
+                  </span>
+                </div>
+              </div>
+              <span
+                class:list={[
+                  'chevron material-symbols-outlined text-title-lg shrink-0',
+                  i === 0 ? 'text-accent' : 'text-light-secondary',
+                ]}
+                aria-hidden="true"
+              >
+                chevron_left
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl luxury-card-shadow flex flex-col justify-between gap-gutter-lg">
+        {areas.map(function (area, i) {
+          return (
+            <div
+              id={'practice-panel-' + area.id}
+              class="practice-panel flex flex-col gap-gutter-lg"
+              hidden={i !== 0}
+            >
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-secondary">{area.kicker}</span>
+                  <h3 class="font-headline text-headline-md text-light-primary">{area.heading}</h3>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-accent" aria-hidden="true">
+                  {area.panelIcon}
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{area.intro}</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                {area.items.map(function (item) {
+                  return (
+                    <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                      <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">
+                        check_circle
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant">
+            سوالی درباره پرونده خود دارید؟ ۱۰ دقیقه اول مشاوره رایگان است.
+          </span>
+          <a href="#contact" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+            <span>رزرو مشاوره سریع</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var tabs = document.querySelectorAll('[data-practice-tab]');
+  var panels = document.querySelectorAll('.practice-panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-practice-tab');
+
+      tabs.forEach(function (t) {
+        var active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+
+        t.classList.toggle('bg-light-primary', active);
+        t.classList.toggle('text-light-on-primary', active);
+        t.classList.toggle('border-light-primary', active);
+        t.classList.toggle('bg-light-surface-container-lowest', !active);
+        t.classList.toggle('text-light-on-surface', !active);
+        t.classList.toggle('border-light-outline-variant', !active);
+
+        var iconWrapper = t.querySelector('span.w-12');
+        if (iconWrapper) {
+          iconWrapper.classList.toggle('bg-light-primary-container', active);
+          iconWrapper.classList.toggle('border-accent', active);
+          iconWrapper.classList.toggle('text-accent', active);
+          iconWrapper.classList.toggle('bg-light-surface-container-low', !active);
+          iconWrapper.classList.toggle('border-light-outline-variant', !active);
+          iconWrapper.classList.toggle('text-light-primary', !active);
+        }
+
+        var chevron = t.querySelector('.chevron');
+        if (chevron) {
+          chevron.classList.toggle('text-accent', active);
+          chevron.classList.toggle('text-light-secondary', !active);
+        }
+
+        var subtitle = t.querySelector('.font-label.text-label-sm');
+        if (subtitle) {
+          subtitle.classList.toggle('opacity-90', active);
+          subtitle.classList.toggle('text-light-on-surface-variant', !active);
+        }
+      });
+
+      panels.forEach(function (panel) {
+        panel.hidden = panel.id !== 'practice-panel-' + target;
+      });
+    });
+  });
+</script>

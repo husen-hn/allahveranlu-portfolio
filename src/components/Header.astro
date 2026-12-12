@@ -1,0 +1,119 @@
+---
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/about', label: 'درباره وکیل', active: pathname === '/about' || pathname === '/about/' },
+  { href: '/practice', label: 'حوزه‌های تخصصی', active: pathname === '/practice' || pathname === '/practice/' },
+  { href: '/blog/', label: 'وبلاگ حقوقی', active: pathname.startsWith('/blog') },
+  { href: '/contact', label: 'تماس با ما', active: pathname === '/contact' || pathname === '/contact/' },
+];
+---
+<header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+
+    <a href="/" class="flex items-center gap-gutter-md group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm shrink-0">
+      <span class="w-10 h-10 rounded-sm bg-light-primary overflow-hidden flex items-center justify-center border border-accent shrink-0">
+        <img
+          src="https://lh3.googleusercontent.com/aida/ALJJyrDQi1Nuqn_D_j60RwjFDnMYbMYDZukwkfzNqcENmKQcsbbau_MJzxz4vAaVFgmlN8nGm_xv57rqnCoxjyji8rJgVHQrorz3bUtp-6b8j3JCIraXT7jUTWAO-uAxyUTlHWX3Nz4_8bSA80yPQE7IFmNWmGtuTgdxz1ovBXB3B42Ntj5zMEn2B_O6Pzf-yKRnkLlRzVQICh8euXwRkiM4QusOmJPUj4hewyW6xUSMEJVKr6rY0SEaIn90J3N7vXbn"
+          alt="لوگو کانون وکلای دادگستری"
+          class="w-full h-full object-cover"
+        />
+      </span>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-md text-light-primary group-hover:text-light-secondary transition-colors duration-state-change">
+          سمانه الله‌ورنلو
+        </span>
+        <span class="font-label text-label-sm text-light-on-surface-variant hidden sm:block">
+          وکیل پایه یک دادگستری • پروانه ۲۳۲۵
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="ناوبری اصلی" class="hidden md:flex items-center gap-gutter-xl">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'font-label text-label-lg transition-colors duration-state-change',
+            link.active
+              ? 'text-light-primary border-b-2 border-accent pb-1'
+              : 'text-light-on-surface-variant hover:text-light-primary',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm">
+      <a
+        href="tel:+989145517019"
+        class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md md:px-gutter-lg py-2.5 rounded-sm border border-light-primary hover:bg-light-primary-container hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">call</span>
+        <span class="font-label text-label-lg tabular-nums hidden sm:inline">۰۹۱۴۵۵۱۷۰۱۹</span>
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="باز کردن منو"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface">
+    <nav aria-label="ناوبری موبایل" class="max-w-7xl mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'mobile-menu-link font-label text-label-lg px-gutter-md py-3 rounded-sm transition-colors duration-state-change',
+            link.active
+              ? 'bg-light-surface-container-low text-light-primary'
+              : 'text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  var toggle = document.getElementById('mobile-menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+
+  if (toggle && menu) {
+    var setOpen = function (open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+      menu.hidden = !open;
+      var icon = toggle.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = open ? 'close' : 'menu';
+    };
+
+    toggle.addEventListener('click', function () { setOpen(menu.hidden); });
+
+    menu.querySelectorAll('.mobile-menu-link').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+    });
+
+    var mq = window.matchMedia('(min-width: 768px)');
+    mq.addEventListener('change', function (e) {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

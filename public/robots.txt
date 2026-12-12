@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://allahveranlu.ir/sitemap-index.xml

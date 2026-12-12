@@ -1,0 +1,41 @@
+---
+const { post, priority = false } = Astro.props;
+
+const href = `/blog/${post.id}/`;
+---
+<article
+  data-category={post.data.category}
+  data-search-text={`${post.data.title} ${post.data.excerpt}`}
+  class="blog-card group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between hover:border-accent hover:-translate-y-1 transition-transform duration-surface-enter ease-surface-enter luxury-card-shadow focus-within:outline-none focus-within:ring-2 focus-within:ring-accent"
+>
+  <a href={href} class="flex flex-col h-full focus-visible:outline-none">
+    <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low border-b border-light-outline-variant">
+      <img
+        src={post.data.image}
+        alt={post.data.title}
+        loading={priority ? 'eager' : 'lazy'}
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"
+      />
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-secondary">
+          {post.data.category} • {post.data.readingTime} دقیقه مطالعه
+        </span>
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+          {post.data.date}
+        </span>
+      </div>
+      <h3 class="font-headline text-title-lg text-light-primary group-hover:text-light-secondary transition-colors duration-state-change text-balance">
+        {post.data.title}
+      </h3>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        {post.data.excerpt}
+      </p>
+    </div>
+    <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-primary font-label text-label-lg">
+      <span>مطالعه مقاله</span>
+      <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_back</span>
+    </div>
+  </a>
+</article>
