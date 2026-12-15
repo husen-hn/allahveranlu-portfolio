@@ -1,7 +1,9 @@
 ---
+import { withBase } from '../../lib/url';
+
 const { post, priority = false } = Astro.props;
 
-const href = `/blog/${post.id}/`;
+const href = withBase(`/blog/${post.id}/`);
 ---
 <article
   data-category={post.data.category}
@@ -11,7 +13,7 @@ const href = `/blog/${post.id}/`;
   <a href={href} class="flex flex-col h-full focus-visible:outline-none">
     <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low border-b border-light-outline-variant">
       <img
-        src={post.data.image}
+        src={withBase(post.data.image)}
         alt={post.data.title}
         loading={priority ? 'eager' : 'lazy'}
         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, render } from 'astro:content';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -32,7 +33,7 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: post.data.title,
   description: post.data.description,
-  image: post.data.image,
+  image: new URL(withBase(post.data.image), Astro.site ?? 'https://husen-hn.github.io').toString(),
   datePublished: post.data.isoDate,
   inLanguage: 'fa-IR',
   author: { '@type': 'Person', name: 'سمانه الله‌ورنلو' },
@@ -52,7 +53,7 @@ const articleJsonLd = {
         <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
           <div class="max-w-4xl flex flex-col gap-gutter-lg hero-enter">
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <a href="/blog/" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors">
+              <a href={withBase('/blog/')} class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 <span>بازگشت به وبلاگ حقوقی</span>
               </a>
@@ -72,7 +73,7 @@ const articleJsonLd = {
             <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
                 <img
-                  src="/images/samaneh-allahveranlu-profile.webp"
+                  src={withBase('/images/samaneh-allahveranlu-profile.webp')}
                   alt="سمانه الله‌ورنلو"
                   class="w-12 h-12 rounded-full object-cover object-top border border-accent"
                 />
@@ -102,7 +103,7 @@ const articleJsonLd = {
 
             <article class="lg:col-span-8 flex flex-col gap-gutter-xl hero-enter-delay-1">
               <figure class="rounded-md overflow-hidden border border-light-outline-variant luxury-card-shadow bg-light-surface-container-lowest">
-                <img src={post.data.image} alt={post.data.title} class="w-full aspect-video object-cover" loading="eager" />
+                <img src={withBase(post.data.image)} alt={post.data.title} class="w-full aspect-video object-cover" loading="eager" />
               </figure>
 
               {post.data.summary && (
@@ -169,7 +170,7 @@ const articleJsonLd = {
         <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
           <div class="flex items-center justify-between mb-gutter-xl">
             <h2 class="font-headline text-headline-md text-light-primary">مقالات مرتبط</h2>
-            <a href="/blog/" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors">
+            <a href={withBase('/blog/')} class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors">
               <span>مشاهده همه مقالات</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
             </a>
@@ -177,12 +178,12 @@ const articleJsonLd = {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
             {related.map((r) => (
               <a
-                href={`/blog/${r.id}/`}
+                href={withBase(`/blog/${r.id}/`)}
                 class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col sm:flex-row items-stretch hover:border-accent transition-colors luxury-card-shadow"
               >
                 <div class="sm:w-48 shrink-0 overflow-hidden bg-light-surface-container-low">
                   <img
-                    src={r.data.image}
+                    src={withBase(r.data.image)}
                     alt={r.data.title}
                     loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"

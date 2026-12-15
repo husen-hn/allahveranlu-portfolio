@@ -1,3 +1,6 @@
+---
+import { withBase } from '../lib/url';
+---
 <footer class="bg-light-primary text-light-on-primary border-t border-accent">
   <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
     <div class="flex flex-col items-center md:items-start gap-gutter-xs">
@@ -7,10 +10,10 @@
       </span>
     </div>
     <div class="flex items-center gap-gutter-lg font-label text-label-sm text-accent">
-      <a href="/about" class="hover:text-light-on-primary transition-colors">درباره وکیل</a>
-      <a href="/practice" class="hover:text-light-on-primary transition-colors">حوزه‌های کاری</a>
-      <a href="/blog/" class="hover:text-light-on-primary transition-colors">وبلاگ</a>
-      <a href="/contact" class="hover:text-light-on-primary transition-colors">تماس</a>
+      <a href={withBase('/about/')} class="hover:text-light-on-primary transition-colors">درباره وکیل</a>
+      <a href={withBase('/practice/')} class="hover:text-light-on-primary transition-colors">حوزه‌های کاری</a>
+      <a href={withBase('/blog/')} class="hover:text-light-on-primary transition-colors">وبلاگ</a>
+      <a href={withBase('/contact/')} class="hover:text-light-on-primary transition-colors">تماس</a>
       <a href="tel:+989145517019" class="tabular-nums hover:text-light-on-primary transition-colors">۰۹۱۴۵۵۱۷۰۱۹</a>
     </div>
   </div>

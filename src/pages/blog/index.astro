@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/blog/BlogCard.astro';
 import { getCollection } from 'astro:content';
 import CtaBanner from '../../components/CtaBanner.astro';
+import { withBase } from '../../lib/url';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => new Date(b.data.isoDate).getTime() - new Date(a.data.isoDate).getTime()
@@ -34,7 +35,7 @@ const filters = [
         <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
           <div class="hero-enter flex flex-col gap-gutter-md max-w-3xl">
             <div class="flex items-center gap-gutter-sm flex-wrap">
-              <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors">
+              <a href={withBase('/')} class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 <span>بازگشت به صفحه اصلی</span>
               </a>
@@ -88,14 +89,14 @@ const filters = [
          <section id="featured-section" class="py-12 bg-light-surface-container-low border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
           <a
-            href={`/blog/${featured.id}/`}
+            href={withBase(`/blog/${featured.id}/`)}
             data-category={featured.data.category}
             data-search-text={`${featured.data.title} ${featured.data.excerpt}`}
             class="blog-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden luxury-card-shadow grid grid-cols-1 lg:grid-cols-12 items-stretch hover:border-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <div class="lg:col-span-6 overflow-hidden bg-light-surface-container-low">
               <img
-                src={featured.data.image}
+                src={withBase(featured.data.image)}
                 alt={featured.data.title}
                 loading="eager"
                 class="w-full h-full min-h-64 object-cover group-hover:scale-105 transition-transform duration-reveal-stagger ease-reveal-stagger"

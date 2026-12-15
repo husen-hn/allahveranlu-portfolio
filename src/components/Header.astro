@@ -1,20 +1,22 @@
 ---
+import { withBase } from '../lib/url';
+
 const pathname = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/about/', label: 'درباره وکیل', active: pathname === '/about' || pathname === '/about/' },
-  { href: '/practice/', label: 'حوزه‌های تخصصی', active: pathname.startsWith('/practice') },
-  { href: '/blog/', label: 'وبلاگ حقوقی', active: pathname.startsWith('/blog') },
-  { href: '/contact/', label: 'تماس با ما', active: pathname.startsWith('/contact') },
+  { href: withBase('/about/'), label: 'درباره وکیل', active: pathname === withBase('/about') || pathname === withBase('/about/') },
+  { href: withBase('/practice/'), label: 'حوزه‌های تخصصی', active: pathname.startsWith(withBase('/practice')) },
+  { href: withBase('/blog/'), label: 'وبلاگ حقوقی', active: pathname.startsWith(withBase('/blog')) },
+  { href: withBase('/contact/'), label: 'تماس با ما', active: pathname.startsWith(withBase('/contact')) },
 ];
 ---
 <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
   <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
 
-    <a href="/" class="flex items-center gap-gutter-md group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm shrink-0">
+    <a href={withBase('/')} class="flex items-center gap-gutter-md group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm shrink-0">
       <span class="w-10 h-10 rounded-sm bg-light-primary overflow-hidden flex items-center justify-center border border-accent shrink-0 p-0.5">
         <img
-          src="/images/logo.webp"
+          src={withBase('/images/logo.webp')}
           alt="لوگو عدالت"
           class="w-full h-full object-contain"
         />

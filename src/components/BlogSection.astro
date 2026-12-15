@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogCard from './blog/BlogCard.astro';
+import { withBase } from '../lib/url';
 
 // Gracefully handle an empty collection — never crash the home page.
 const allPosts = await getCollection('blog');
@@ -20,7 +21,7 @@ const posts = allPosts
       </div>
 
       <a
-        href="/blog/"
+        href={withBase('/blog/')}
         class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors"
       >
         <span>مشاهده همه مقالات</span>
@@ -40,7 +41,7 @@ const posts = allPosts
         <h3 class="font-headline text-title-lg text-light-primary">مقالات به‌زودی منتشر می‌شود</h3>
         <p class="font-body text-body-md text-light-on-surface-variant">
           برای مشاهده یادداشت‌های حقوقی به
-          <a href="/blog/" class="text-light-primary underline">صفحه وبلاگ</a>
+          <a href={withBase('/blog/')} class="text-light-primary underline">صفحه وبلاگ</a>
           مراجعه کنید.
         </p>
       </div>

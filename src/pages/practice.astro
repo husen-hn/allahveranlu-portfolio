@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/url';
 
 interface PracticeShowcase {
   id: string;
@@ -24,13 +25,13 @@ interface WorkflowStep {
 }
 
 const IMG_CIVIL =
-  '/images/a-property.webp';
+  withBase('/images/a-property.webp');
 
 const IMG_CRIMINAL =
-   '/images/a-criminal.webp';
+   withBase('/images/a-criminal.webp');
 
 const IMG_FAMILY =
-   '/images/a-marriage.webp';
+   withBase('/images/a-marriage.webp');
 
 const showcases: PracticeShowcase[] = [
   {
@@ -130,7 +131,7 @@ const workflow: WorkflowStep[] = [
           <div class="hero-enter flex flex-col gap-gutter-md max-w-3xl">
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <a
-                href="/"
+                href={withBase('/')}
                 class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:text-light-primary transition-colors"
               >
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -230,7 +231,7 @@ const workflow: WorkflowStep[] = [
                     مشاوره ۱۰ دقیقه اول رایگان
                   </span>
                   <a
-                    href="/#contact"
+                    href={withBase('/#contact')}
                     class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors"
                   >
                     <span>{s.ctaLabel}</span>
