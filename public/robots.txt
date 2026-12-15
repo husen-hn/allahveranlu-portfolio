@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samaneh-allahveranlu.ir/sitemap-index.xml
+Sitemap: https://allahveranlu.ir/sitemap-index.xml

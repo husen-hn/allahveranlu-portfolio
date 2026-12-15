@@ -1,43 +1,51 @@
-# Astro Starter Kit: Minimal
+# سمانه الله‌ورنلو — وب‌سایت وکالت
 
-```sh
-npm create astro@latest -- --template minimal
-```
+وب‌سایت شخصی و حقوقی سمانه الله‌ورنلو، ساخته‌شده با [Astro](https://astro.build) و Tailwind CSS.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## دستورات
 
-## 🚀 Project Structure
+| دستور               | کاربرد                                      |
+| :------------------ | :------------------------------------------ |
+| `npm install`       | نصب وابستگی‌ها                              |
+| `npm run dev`       | اجرای سرور توسعه در `localhost:4321`        |
+| `npm run build`     | ساخت نسخه تولید در `./dist/`                |
+| `npm run preview`   | پیش‌نمایش نسخه ساخته‌شده                    |
+| `npm run astro ...` | اجرای دستورات Astro مانند `astro add`       |
 
-Inside of your Astro project, you'll see the following folders and files:
+## استقرار (GitHub Pages)
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+استقرار به‌صورت خودکار با GitHub Actions انجام می‌شود. فایل workflow در
+`.github/workflows/deploy.yml` قرار دارد و با هر push به شاخه `master`
+(یا اجرای دستی از تب Actions) سایت ساخته و روی GitHub Pages منتشر می‌شود.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### تنظیمات یک‌باره
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. در GitHub به **Settings → Pages** بروید و **Source** را روی
+   **GitHub Actions** قرار دهید.
+2. در همان صفحه، **Custom domain** را `allahveranlu.ir` وارد کنید.
+   فایل `public/CNAME` این دامنه را در خروجی build نگه می‌دارد.
+3. گزینه **Enforce HTTPS** را فعال کنید (پس از تأیید DNS).
 
-Any static assets, like images, can be placed in the `public/` directory.
+### تنظیم DNS در Cloudflare
 
-## 🧞 Commands
+رکوردهای قبلی که به Cloudflare Workers اشاره می‌کردند را حذف کنید و
+رکوردهای زیر را با حالت **DNS only** (ابر خاکستری، بدون پروکسی) بسازید:
 
-All commands are run from the root of the project, from a terminal:
+| نوع   | نام | مقدار                                           |
+| :---- | :-- | :---------------------------------------------- |
+| A     | @   | `185.199.108.153`                               |
+| A     | @   | `185.199.109.153`                               |
+| A     | @   | `185.199.110.153`                               |
+| A     | @   | `185.199.111.153`                               |
+| AAAA  | @   | `2606:50c0:8000::153`                           |
+| AAAA  | @   | `2606:50c0:8001::153`                           |
+| AAAA  | @   | `2606:50c0:8002::153`                           |
+| AAAA  | @   | `2606:50c0:8003::153`                           |
+| CNAME | www | `husen-hn.github.io`                            |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+> نکته: پروکسی Cloudflare (ابر نارنجی) را برای این رکوردها خاموش کنید؛
+> در غیر این صورت گواهی HTTPS و ریدایرکت GitHub Pages دچار مشکل می‌شود.
+> همچنین سرویس قبلی Cloudflare Workers/Pages را غیرفعال کنید تا ترافیک
+> به GitHub Pages برسد.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+پس از انتشار، سایت در آدرس <https://allahveranlu.ir> در دسترس خواهد بود.
