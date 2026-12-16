@@ -22,6 +22,11 @@ jobs:
         uses: actions/checkout@v7
       - name: Install, build, and upload the site
         uses: withastro/action@v6
+        env:
+          # Optional: add these as repository secrets to verify Search Console
+          # and Bing Webmaster Tools via meta tags.
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
         with:
           node-version: 24
           package-manager: npm

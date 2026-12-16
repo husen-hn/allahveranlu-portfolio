@@ -2,36 +2,67 @@
 import '../styles/global.css';
 import { withBase } from '../lib/url';
 
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  section?: string;
+}
+
 const {
   title = 'سمانه الله‌ورنلو | وکیل پایه یک دادگستری',
   description = 'سمانه الله‌ورنلو، وکیل پایه یک دادگستری و کارشناسی ارشد حقوق خصوصی. مشاوره تخصصی در دعاوی حقوقی، کیفری و خانواده با ۱۰ دقیقه مشاوره اولیه رایگان.',
   image = '/og-default.jpg',
+  type = 'website',
+  publishedTime,
+  section,
 } = Astro.props;
 
-const site = Astro.site?.toString() ?? 'https://husen-hn.github.io';
+const site = Astro.site?.toString() ?? 'https://allahveranlu.ir';
 const siteUrl = new URL(import.meta.env.BASE_URL, site).toString();
 const canonical = new URL(Astro.url.pathname, site).toString();
 const ogImage = new URL(withBase(image), site).toString();
 
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const bingSiteVerification = process.env.BING_SITE_VERIFICATION;
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Attorney',
-  name: 'سمانه الله‌ورنلو',
-  jobTitle: 'وکیل پایه یک دادگستری',
-  description,
-  telephone: '+989145517019',
-  url: siteUrl,
-  image: ogImage,
-  address: {
-    '@type': 'PostalAddress',
-    addressRegion: 'آذربایجان غربی',
-    addressCountry: 'IR',
-  },
-  knowsAbout: ['حقوق خصوصی', 'دعاوی کیفری', 'دعاوی خانواده', 'قراردادها و دعاوی ملکی'],
-  memberOf: {
-    '@type': 'Organization',
-    name: 'کانون وکلای دادگستری آذربایجان غربی',
-  },
+  '@graph': [
+    {
+      '@type': 'Attorney',
+      name: 'سمانه الله‌ورنلو',
+      jobTitle: 'وکیل پایه یک دادگستری',
+      description,
+      telephone: '+989145517019',
+      url: siteUrl,
+      image: ogImage,
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'آذربایجان غربی',
+        addressCountry: 'IR',
+      },
+      knowsAbout: ['حقوق خصوصی', 'دعاوی کیفری', 'دعاوی خانواده', 'قراردادها و دعاوی ملکی'],
+      memberOf: {
+        '@type': 'Organization',
+        name: 'کانون وکلای دادگستری آذربایجان غربی',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      name: 'سمانه الله‌ورنلو',
+      alternateName: 'وکیل پایه یک دادگستری',
+      url: siteUrl,
+      inLanguage: 'fa-IR',
+      description,
+      publisher: {
+        '@type': 'Person',
+        name: 'سمانه الله‌ورنلو',
+      },
+    },
+  ],
 };
 ---
 <!DOCTYPE html>
@@ -42,21 +73,32 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="سمانه الله‌ورنلو" />
+    <meta name="geo.region" content="IR-04" />
+    <meta name="geo.placename" content="آذربایجان غربی" />
+    {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
+    {bingSiteVerification && <meta name="msvalidate.01" content={bingSiteVerification} />}
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href={withBase('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title="وبلاگ حقوقی سمانه الله‌ورنلو" href={withBase('/rss.xml')} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:site_name" content="سمانه الله‌ورنلو" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {section && <meta property="article:section" content={section} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
 
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')}>
