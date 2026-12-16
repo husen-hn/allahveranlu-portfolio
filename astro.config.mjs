@@ -3,8 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://husen-hn.github.io",
-  base: "/allahveranlu-portfolio",
+  site: 'https://allahveranlu.ir',
   trailingSlash: "always",
 
   vite: {
